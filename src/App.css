@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #f4f4f5;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+/* pdf.js TextLayer styling for native text selection */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 2;
+  user-select: text;
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.textLayer ::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: transparent;
+}
+
+.textLayer.direct-edit-hover span:hover {
+  background: rgba(56, 189, 248, 0.16);
+  outline: 1px dashed rgba(56, 189, 248, 0.55);
+  border-radius: 2px;
+  cursor: text;
+}
+
+/* Subtle glassmorphic scrollbar */
+.doc-scroll {
+  overflow: auto;
+}
+
+.doc-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.doc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.doc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+.doc-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Make docx-preview wrapper transparent so it sits cleanly on glassmorphic backdrop */
+.docx-host .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.docx-host .docx-wrapper > section.docx {
+  position: relative;
+  background: #ffffff !important;
+  color: #18181b;
+  overflow: visible !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 6px;
+}
+
+.docx-host .docx-wrapper img,
+.docx-host .docx-wrapper svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.docx-editable-p {
+  border-radius: 4px;
+  transition: background-color 120ms ease, outline-color 120ms ease;
+}
+
+.docx-editable-p:hover {
+  background-color: rgba(56, 189, 248, 0.06);
+}
+
+.docx-editable-p:focus {
+  outline: 1.5px solid rgba(56, 189, 248, 0.55);
+  background-color: rgba(56, 189, 248, 0.08);
+}
+
+.zoom-snap-transition {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* TipTap editor typography defaults */
+.ProseMirror h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 0.75em 0 0.4em;
+  line-height: 1.25;
+}
+.ProseMirror h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0.7em 0 0.35em;
+  line-height: 1.3;
+}
+.ProseMirror h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0.6em 0 0.3em;
+  line-height: 1.35;
+}
+.ProseMirror p {
+  margin: 0.45em 0;
+}
+.ProseMirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5em 0;
+}
+.ProseMirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5em 0;
+}
+.ProseMirror blockquote {
+  border-left: 3px solid #cbd5e1;
+  padding-left: 1rem;
+  color: #475569;
+  margin: 0.6em 0;
+}
